@@ -1,0 +1,65 @@
+/* Estilos básicos da página da Central de Utilidades */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f5f9;
+    color: #263449;
+}
+
+header {
+    padding: 30px 15px;
+    text-align: center;
+    color: white;
+    background-color: #1769c2;
+}
+
+header h1 {
+    margin-top: 0;
+}
+
+main {
+    width: 90%;
+    max-width: 900px;
+    margin: 35px auto;
+}
+
+h2 {
+    color: #173b68;
+}
+
+.ferramentas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.cartao {
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #dce3ec;
+    border-radius: 8px;
+}
+
+.cartao h3 {
+    margin-top: 0;
+    color: #1769c2;
+}
+
+footer {
+    padding: 18px;
+    text-align: center;
+    color: white;
+    background-color: #173b68;
+}
+
+@media (max-width: 600px) {
+    .ferramentas {
+        grid-template-columns: 1fr;
+    }
+}
