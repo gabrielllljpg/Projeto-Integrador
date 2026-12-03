@@ -1,6 +1,3 @@
-// Central de Utilidades - Etapa 1: Fundamentos de JavaScript
-
-// Função para mostrar valores no formato de moeda.
 function formatarMoeda(valor) {
     return valor.toLocaleString("pt-BR", {
         style: "currency",
@@ -8,7 +5,6 @@ function formatarMoeda(valor) {
     });
 }
 
-// 1. Calculadora de descontos
 function calcularDesconto(preco, percentual) {
     const valorDesconto = preco * percentual / 100;
     const precoFinal = preco - valorDesconto;
@@ -39,7 +35,6 @@ function executarDescontos() {
     );
 }
 
-// 2. Calculadora de parcelas
 function calcularParcela(valorTotal, quantidade) {
     return valorTotal / quantidade;
 }
@@ -64,24 +59,20 @@ function executarParcelas() {
     );
 }
 
-// 3. Simulador de investimentos
 function simularInvestimento(valorInicial, aporteMensal, taxa, meses) {
     let saldo = valorInicial;
     let totalInvestido = valorInicial;
 
-    // O rendimento é aplicado antes do aporte de cada mês.
     for (let mes = 1; mes <= meses; mes++) {
         saldo = saldo + (saldo * taxa / 100);
         saldo = saldo + aporteMensal;
         totalInvestido = totalInvestido + aporteMensal;
     }
 
-    const rendimento = saldo - totalInvestido;
-
     return {
         saldoFinal: saldo,
         totalInvestido: totalInvestido,
-        rendimento: rendimento
+        rendimento: saldo - totalInvestido
     };
 }
 
@@ -108,24 +99,95 @@ function executarInvestimentos() {
     );
 }
 
-// 4. Divisor de despesas
-function executarDespesas() {
-    let totalDespesas = 0;
-    let valorDespesa;
+function cadastrarDespesas() {
+    const despesas = [];
+    let continuar = "s";
 
-    // Continua recebendo despesas até o usuário digitar zero.
-    do {
-        valorDespesa = Number(prompt("Digite o valor de uma despesa (digite 0 para terminar):"));
+    while (continuar === "s") {
+        const descricao = prompt("Digite a descrição da despesa:");
 
-        if (isNaN(valorDespesa) || valorDespesa < 0) {
-            alert("Valor inválido. Digite um valor positivo ou zero para terminar.");
-        } else {
-            totalDespesas = totalDespesas + valorDespesa;
+        if (descricao === null) {
+            break;
         }
-    } while (valorDespesa !== 0);
 
-    if (totalDespesas === 0) {
-        alert("Nenhuma despesa foi informada.");
+        if (descricao.trim() === "") {
+            alert("A descrição não pode ficar vazia.");
+            continue;
+        }
+
+        const valorInformado = prompt("Digite o valor da despesa:");
+
+        if (valorInformado === null) {
+            break;
+        }
+
+        const valor = Number(valorInformado);
+
+        if (isNaN(valor) || valor <= 0) {
+            alert("Valor inválido. Digite um número maior que zero.");
+            continue;
+        }
+
+        const despesa = {
+            descricao: descricao.trim(),
+            valor: valor
+        };
+
+        despesas.push(despesa);
+
+        continuar = prompt("Deseja cadastrar outra despesa? (s/n)");
+
+        if (continuar === null) {
+            continuar = "n";
+        } else {
+            continuar = continuar.toLowerCase().trim();
+        }
+
+        while (continuar !== "s" && continuar !== "n") {
+            continuar = prompt("Opção inválida. Digite s para continuar ou n para terminar.");
+
+            if (continuar === null) {
+                continuar = "n";
+            } else {
+                continuar = continuar.toLowerCase().trim();
+            }
+        }
+    }
+
+    return despesas;
+}
+
+function calcularTotalDespesas(despesas) {
+    let total = 0;
+
+    for (let i = 0; i < despesas.length; i++) {
+        total = total + despesas[i].valor;
+    }
+
+    return total;
+}
+
+function listarDespesas(despesas) {
+    let detalhes = "";
+
+    for (let i = 0; i < despesas.length; i++) {
+        detalhes += (i + 1) + " - " +
+            despesas[i].descricao + ": " +
+            formatarMoeda(despesas[i].valor) + "\n";
+    }
+
+    return detalhes;
+}
+
+function calcularValorPorPessoa(total, quantidadePessoas) {
+    return total / quantidadePessoas;
+}
+
+function executarDespesas() {
+    const despesas = cadastrarDespesas();
+
+    if (despesas.length === 0) {
+        alert("Nenhuma despesa foi cadastrada.");
         return;
     }
 
@@ -137,17 +199,20 @@ function executarDespesas() {
         return;
     }
 
-    const valorPorPessoa = totalDespesas / quantidadePessoas;
+    const total = calcularTotalDespesas(despesas);
+    const valorPorPessoa = calcularValorPorPessoa(total, quantidadePessoas);
+    const detalhes = listarDespesas(despesas);
 
     alert(
-        "Divisor de Despesas\n\n" +
-        "Total das despesas: " + formatarMoeda(totalDespesas) + "\n" +
+        "DIVISOR DE DESPESAS\n\n" +
+        "Despesas cadastradas:\n" +
+        detalhes + "\n" +
+        "Total das despesas: " + formatarMoeda(total) + "\n" +
         "Quantidade de pessoas: " + quantidadePessoas + "\n" +
         "Valor por pessoa: " + formatarMoeda(valorPorPessoa)
     );
 }
 
-// Menu principal: o switch escolhe qual ferramenta será executada.
 function mostrarMenu() {
     let opcao;
 
@@ -187,5 +252,4 @@ function mostrarMenu() {
     } while (opcao !== "0");
 }
 
-// Inicia o menu quando a página termina de carregar.
 window.addEventListener("load", mostrarMenu);
