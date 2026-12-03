@@ -1,4 +1,4 @@
-# Central de Utilidades - Etapa 2
+# Central de Utilidades
 
 Projeto Integrador da disciplina Programação Web I.
 
